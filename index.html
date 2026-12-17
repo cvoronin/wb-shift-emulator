@@ -502,7 +502,7 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 18px;
-      align-items: center;
+      align-items: start;
     }
 
     @media (min-width: 960px) {
@@ -511,14 +511,42 @@
       }
     }
 
+    .ref-left {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
     .venn-box {
       width: 100%;
-      max-width: 360px;
-      margin: 0 auto;
       padding: 12px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: #0f1115;
+    }
+
+    .ref-color-rect {
+      width: 100%;
+      height: 56px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      transition: background-color 0.08s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+    }
+
+    .ref-color-tag {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(15, 17, 21, 0.72);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
     }
 
     .pairs-grid {
@@ -805,32 +833,82 @@
       </div>
 
       <div class="ref-grid">
-        <div class="venn-box">
-          <svg viewBox="0 0 360 320" style="width: 100%; height: auto; display: block;" role="img" aria-label="Схема аддитивного смешивания цветов RGB">
-            <defs>
-              <style>.mix-screen { mix-blend-mode: screen; }</style>
-            </defs>
-            <g style="isolation: isolate;">
-              <circle id="svgCircleR" cx="145" cy="128" r="82" fill="#ef4444" class="mix-screen" />
-              <circle id="svgCircleG" cx="215" cy="128" r="82" fill="#22c55e" class="mix-screen" />
-              <circle id="svgCircleB" cx="180" cy="192" r="82" fill="#3b82f6" class="mix-screen" />
-            </g>
-            <text x="108" y="108" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">R</text>
-            <text x="108" y="124" text-anchor="middle" fill="#ffffff" font-size="12">Красный</text>
-            <text x="252" y="108" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">G</text>
-            <text x="252" y="124" text-anchor="middle" fill="#ffffff" font-size="12">Зелёный</text>
-            <text x="180" y="238" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">B</text>
-            <text x="180" y="254" text-anchor="middle" fill="#ffffff" font-size="12">Синий</text>
-            <text x="180" y="96" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Жёлтый</text>
-            <text x="180" y="110" text-anchor="middle" fill="#111827" font-size="12">R + G</text>
-            <text x="130" y="176" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Маджента</text>
-            <text x="130" y="190" text-anchor="middle" fill="#ffffff" font-size="12">R + B</text>
-            <text x="230" y="176" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Голубой</text>
-            <text x="230" y="190" text-anchor="middle" fill="#111827" font-size="12">G + B</text>
-            <text x="180" y="148" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Белый</text>
-            <text x="180" y="162" text-anchor="middle" fill="#111827" font-size="12">R+G+B</text>
-            <text x="180" y="302" text-anchor="middle" fill="#9ca3af" font-size="12">Аддитивное смешивание света (R, G, B)</text>
-          </svg>
+        <div class="ref-left">
+          <div class="venn-box">
+            <svg viewBox="0 0 360 320" style="width: 100%; height: auto; display: block;" role="img" aria-label="Схема аддитивного смешивания цветов RGB">
+              <defs>
+                <style>.mix-screen { mix-blend-mode: screen; }</style>
+              </defs>
+              <g style="isolation: isolate;">
+                <circle id="svgCircleR" cx="145" cy="128" r="82" fill="#ef4444" class="mix-screen" />
+                <circle id="svgCircleG" cx="215" cy="128" r="82" fill="#22c55e" class="mix-screen" />
+                <circle id="svgCircleB" cx="180" cy="192" r="82" fill="#3b82f6" class="mix-screen" />
+              </g>
+              <text x="108" y="108" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">R</text>
+              <text x="108" y="124" text-anchor="middle" fill="#ffffff" font-size="12">Красный</text>
+              <text x="252" y="108" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">G</text>
+              <text x="252" y="124" text-anchor="middle" fill="#ffffff" font-size="12">Зелёный</text>
+              <text x="180" y="238" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">B</text>
+              <text x="180" y="254" text-anchor="middle" fill="#ffffff" font-size="12">Синий</text>
+              <text x="180" y="96" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Жёлтый</text>
+              <text x="180" y="110" text-anchor="middle" fill="#111827" font-size="12">R + G</text>
+              <text x="130" y="176" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Маджента</text>
+              <text x="130" y="190" text-anchor="middle" fill="#ffffff" font-size="12">R + B</text>
+              <text x="230" y="176" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Голубой</text>
+              <text x="230" y="190" text-anchor="middle" fill="#111827" font-size="12">G + B</text>
+              <text x="180" y="148" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Белый</text>
+              <text x="180" y="162" text-anchor="middle" fill="#111827" font-size="12">R+G+B</text>
+
+              <!-- Live position vector & marker on RGB diagram -->
+              <line id="vennVector" x1="180" y1="150" x2="180" y2="150" stroke="#111827" stroke-width="2.5" stroke-dasharray="4 3" stroke-opacity="0.75" />
+              <g id="vennMarker" transform="translate(180, 150)">
+                <circle r="11" fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity="0.9" />
+                <circle r="7.5" fill="#ffffff" stroke="#111827" stroke-width="2.5" />
+                <circle id="vennMarkerFill" r="4" fill="#d0d0d0" />
+              </g>
+
+              <text x="180" y="302" text-anchor="middle" fill="#9ca3af" font-size="12">Аддитивное смешивание света (R, G, B)</text>
+            </svg>
+          </div>
+
+          <!-- Interactive R/B Controls & Resulting Color Swatch -->
+          <div class="subcard" style="gap: 10px;">
+            <div class="row-between">
+              <span class="text-xs" style="font-weight: 600;">Результирующий оттенок (R / B)</span>
+              <button type="button" id="refBtnReset" class="btn" style="padding: 3px 8px;">0 / 0</button>
+            </div>
+
+            <div id="refColorRect" class="ref-color-rect" style="background-color: #d0d0d0;">
+              <span id="refColorName" class="ref-color-tag">Нейтральный</span>
+              <span id="refColorHex" class="ref-color-tag mono">#D0D0D0</span>
+            </div>
+
+            <!-- Ref R Slider -->
+            <div style="display: flex; flex-direction: column; gap: 5px;">
+              <div class="row-between text-xs">
+                <span class="muted">R: Голубой (Cy) ↔ Красный (R)</span>
+                <span id="refLabelR" class="mono value-pill">R: 0</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" id="refRDec" class="step-btn">−</button>
+                <input id="refSliderR" type="range" min="-9" max="9" step="1" value="0" style="background: linear-gradient(to right, #06b6d4, #9ca3af, #ef4444);" />
+                <button type="button" id="refRInc" class="step-btn">+</button>
+              </div>
+            </div>
+
+            <!-- Ref B Slider -->
+            <div style="display: flex; flex-direction: column; gap: 5px;">
+              <div class="row-between text-xs">
+                <span class="muted">B: Жёлтый (Ye) ↔ Синий (B)</span>
+                <span id="refLabelB" class="mono value-pill">B: 0</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" id="refBDec" class="step-btn">−</button>
+                <input id="refSliderB" type="range" min="-9" max="9" step="1" value="0" style="background: linear-gradient(to right, #eab308, #9ca3af, #3b82f6);" />
+                <button type="button" id="refBInc" class="step-btn">+</button>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 16px;">
@@ -870,7 +948,7 @@
           </div>
 
           <div style="display: flex; flex-direction: column; gap: 8px;">
-            <h3>Четыре угла сетки R / B (нажмите, чтобы примерить в эмуляторе)</h3>
+            <h3>Четыре угла сетки R / B (нажмите, чтобы увидеть на схеме)</h3>
             <div class="quads-grid">
               <button type="button" data-r="5" data-b="-5" class="quad-btn">
                 <div class="row-between text-xs" style="font-weight: 600;">
@@ -1002,6 +1080,18 @@
       const tabButtons = document.querySelectorAll('.tab-btn');
       const tabEmulator = document.getElementById('tabEmulator');
       const tabReference = document.getElementById('tabReference');
+
+      // Reference tab interactive elements
+      const refSliderR = document.getElementById('refSliderR');
+      const refSliderB = document.getElementById('refSliderB');
+      const refLabelR = document.getElementById('refLabelR');
+      const refLabelB = document.getElementById('refLabelB');
+      const refColorRect = document.getElementById('refColorRect');
+      const refColorName = document.getElementById('refColorName');
+      const refColorHex = document.getElementById('refColorHex');
+      const vennVector = document.getElementById('vennVector');
+      const vennMarker = document.getElementById('vennMarker');
+      const vennMarkerFill = document.getElementById('vennMarkerFill');
 
       const W = 640;
       const H = 480;
@@ -1258,6 +1348,49 @@
         document.getElementById('svgCircleG').setAttribute('fill-opacity', mapOpacity(gains.g).toFixed(2));
         document.getElementById('svgCircleB').setAttribute('fill-opacity', mapOpacity(gains.b).toFixed(2));
 
+        // Update Reference tab sliders, Venn marker position & resulting color rectangle
+        refSliderR.value = state.r;
+        refSliderB.value = state.b;
+        refLabelR.textContent = `R: ${rStr}`;
+        refLabelB.textContent = `B: ${bStr}`;
+
+        // Exact RGB Venn geometry: center (180,150), uR toward Red (145,128), uB toward Blue (180,192)
+        const rNorm = state.r / 9;
+        const bNorm = state.b / 9;
+        let dx = rNorm * -0.847;
+        let dy = rNorm * -0.532 + bNorm * 1.0;
+        const len = Math.hypot(dx, dy);
+        if (len > 1.22) {
+          dx = (dx / len) * 1.22;
+          dy = (dy / len) * 1.22;
+        }
+        const mx = 180 + dx * 52;
+        const my = 150 + dy * 52;
+        vennVector.setAttribute('x2', mx.toFixed(1));
+        vennVector.setAttribute('y2', my.toFixed(1));
+        vennMarker.setAttribute('transform', `translate(${mx.toFixed(1)}, ${my.toFixed(1)})`);
+
+        // Pure WB Shift resulting color swatch (on neutral #D0D0D0 base)
+        const shiftGains = computeShiftGains(state.r, state.b);
+        const rr = clampByte(208 * shiftGains.r);
+        const rg = clampByte(208 * shiftGains.g);
+        const rb = clampByte(208 * shiftGains.b);
+        const refHex = toHex(rr, rg, rb);
+        refColorRect.style.backgroundColor = `rgb(${rr}, ${rg}, ${rb})`;
+        vennMarkerFill.setAttribute('fill', refHex);
+        refColorHex.textContent = refHex;
+
+        let shortName = 'Нейтральный';
+        if (state.r > 0 && state.b < 0) shortName = 'Тёплый / Янтарный';
+        else if (state.r < 0 && state.b > 0) shortName = 'Холодный / Голубо-синий';
+        else if (state.r < 0 && state.b < 0) shortName = 'Зелёный';
+        else if (state.r > 0 && state.b > 0) shortName = 'Маджента';
+        else if (state.r > 0) shortName = 'Красный';
+        else if (state.r < 0) shortName = 'Голубой (Cyan)';
+        else if (state.b > 0) shortName = 'Синий';
+        else if (state.b < 0) shortName = 'Жёлтый';
+        refColorName.textContent = shortName;
+
         tabButtons.forEach((btn) => {
           const active = btn.dataset.tab === state.activeTab;
           btn.setAttribute('aria-selected', active ? 'true' : 'false');
@@ -1309,8 +1442,36 @@
       document.getElementById('stickRight').addEventListener('click', () => setShift(state.r + 1, state.b));
       document.getElementById('stickCenter').addEventListener('click', () => setShift(0, 0));
 
+      function bindDoubleReset(el, onReset) {
+        el.addEventListener('dblclick', (e) => {
+          e.preventDefault();
+          onReset();
+        });
+        let lastTap = 0;
+        el.addEventListener('touchend', () => {
+          const now = Date.now();
+          if (now - lastTap > 0 && now - lastTap < 300) {
+            lastTap = 0;
+            onReset();
+          } else {
+            lastTap = now;
+          }
+        });
+      }
+
+      sliderR.title = 'Двойной клик — сбросить R в 0';
+      sliderB.title = 'Двойной клик — сбросить B в 0';
+      refSliderR.title = 'Двойной клик — сбросить R в 0';
+      refSliderB.title = 'Двойной клик — сбросить B в 0';
+      sliderKelvin.title = 'Двойной клик — сбросить в 5200K';
+
       sliderR.addEventListener('input', () => setShift(Number(sliderR.value), state.b));
       sliderB.addEventListener('input', () => setShift(state.r, Number(sliderB.value)));
+      bindDoubleReset(sliderR, () => setShift(0, state.b));
+      bindDoubleReset(sliderB, () => setShift(state.r, 0));
+      bindDoubleReset(refSliderR, () => setShift(0, state.b));
+      bindDoubleReset(refSliderB, () => setShift(state.r, 0));
+      bindDoubleReset(sliderKelvin, () => { state.wbMode = 'kelvin'; state.kelvin = 5200; updateUI(); });
       document.getElementById('rDec').addEventListener('click', () => setShift(state.r - 1, state.b));
       document.getElementById('rInc').addEventListener('click', () => setShift(state.r + 1, state.b));
       document.getElementById('bDec').addEventListener('click', () => setShift(state.r, state.b - 1));
@@ -1332,7 +1493,16 @@
       }));
 
       tabButtons.forEach((btn) => btn.addEventListener('click', () => { state.activeTab = btn.dataset.tab; updateUI(); }));
-      quadButtons.forEach((btn) => btn.addEventListener('click', () => { state.activeTab = 'emulator'; setShift(Number(btn.dataset.r), Number(btn.dataset.b)); }));
+      quadButtons.forEach((btn) => btn.addEventListener('click', () => { setShift(Number(btn.dataset.r), Number(btn.dataset.b)); }));
+
+      // Reference tab R/B sliders & buttons
+      refSliderR.addEventListener('input', () => setShift(Number(refSliderR.value), state.b));
+      refSliderB.addEventListener('input', () => setShift(state.r, Number(refSliderB.value)));
+      document.getElementById('refRDec').addEventListener('click', () => setShift(state.r - 1, state.b));
+      document.getElementById('refRInc').addEventListener('click', () => setShift(state.r + 1, state.b));
+      document.getElementById('refBDec').addEventListener('click', () => setShift(state.r, state.b - 1));
+      document.getElementById('refBInc').addEventListener('click', () => setShift(state.r, state.b + 1));
+      document.getElementById('refBtnReset').addEventListener('click', () => setShift(0, 0));
 
       sceneButtons.forEach((btn) => btn.addEventListener('click', () => { state.scene = btn.dataset.scene; rebuildSourceBuffer(); updateUI(); }));
 

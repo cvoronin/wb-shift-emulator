@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wb-shift-rb-v3';
+const CACHE_NAME = 'wb-shift-rb-v5';
 const ASSETS = [
   './',
   './index.html',
