@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fuji-wb-xt5-v1';
+const CACHE_NAME = 'wb-shift-rb-v3';
 const ASSETS = [
   './',
   './index.html',

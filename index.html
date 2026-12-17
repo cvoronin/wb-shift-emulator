@@ -6,41 +6,13 @@
   <meta name="theme-color" content="#0f1115" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Fuji WB" />
-  <title>Fujifilm X-T5 — WB Shift (R / B) и справочник RGB</title>
+  <meta name="apple-mobile-web-app-title" content="WB Shift" />
+  <title>WB Shift (R / B) — Эмулятор баланса белого и справочник RGB</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <style>
     :root {
-      --bg: #f4f5f7;
-      --card: #ffffff;
-      --surface: #f8f9fb;
-      --border: #dfe3ea;
-      --fg: #111827;
-      --muted: #5b6474;
-      --primary: #111827;
-      --primary-fg: #ffffff;
-      --secondary: #eceff4;
-      --secondary-fg: #1f2937;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --bg: #0f1115;
-        --card: #171a21;
-        --surface: #11141a;
-        --border: #2a303c;
-        --fg: #f3f4f6;
-        --muted: #9ca3af;
-        --primary: #f3f4f6;
-        --primary-fg: #111827;
-        --secondary: #222733;
-        --secondary-fg: #e5e7eb;
-      }
-    }
-
-    :root[data-theme="dark"] {
       --bg: #0f1115;
       --card: #171a21;
       --surface: #11141a;
@@ -51,6 +23,19 @@
       --primary-fg: #111827;
       --secondary: #222733;
       --secondary-fg: #e5e7eb;
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --surface: #f8f9fb;
+      --border: #dfe3ea;
+      --fg: #111827;
+      --muted: #5b6474;
+      --primary: #111827;
+      --primary-fg: #ffffff;
+      --secondary: #eceff4;
+      --secondary-fg: #1f2937;
     }
 
     *, *::before, *::after {
@@ -416,7 +401,7 @@
       gap: 12px;
     }
 
-    .fuji-grid-canvas {
+    .wb-grid-canvas {
       width: 100%;
       max-width: 300px;
       aspect-ratio: 1 / 1;
@@ -601,8 +586,8 @@
     <header class="header">
       <div>
         <div class="title-row">
-          <span class="badge-model">FUJIFILM X-T5</span>
-          <h1>Эмулятор баланса белого (WB Shift R / B)</h1>
+          <span class="badge-model">WB SHIFT</span>
+          <h1>Эмулятор баланса белого (R / B)</h1>
         </div>
         <p class="subtitle">
           Базовый ББ (2500K–10000K) + сдвиг R / B (−9…+9) и справочник смешивания RGB · работает офлайн
@@ -617,7 +602,7 @@
     <!-- Tabs -->
     <nav class="tabs" role="tablist" aria-label="Разделы">
       <button type="button" role="tab" aria-selected="true" data-tab="emulator" class="tab-btn active">
-        Эмулятор X-T5
+        Эмулятор
       </button>
       <button type="button" role="tab" aria-selected="false" data-tab="reference" class="tab-btn">
         Справочник RGB
@@ -631,7 +616,7 @@
         <div class="toolbar">
           <div class="btn-group" role="tablist" aria-label="Тестовая сцена">
             <button type="button" data-scene="landscape" class="btn scene-btn">Пейзаж и портрет</button>
-            <button type="button" data-scene="checker" class="btn scene-btn">ColorChecker 24</button>
+            <button type="button" data-scene="checker" class="btn scene-btn">Цветовая мишень 24</button>
             <label class="btn">
               <span>Загрузить фото</span>
               <input id="fileInput" type="file" accept="image/*" class="hidden" />
@@ -648,11 +633,11 @@
               <span id="badgeWbMode" class="hud-pill">WB: AWB (5200K)</span>
               <span id="badgeCoords" class="hud-pill">R: 0  B: 0</span>
             </div>
-            <span class="hud-pill">X-T5 LIVE VIEW</span>
+            <span class="hud-pill">LIVE VIEW</span>
           </div>
           <div id="splitLabels" class="hidden">
             <span class="split-label-left">Оригинал (нейтраль)</span>
-            <span class="split-label-right">X-T5 WB + Shift</span>
+            <span class="split-label-right">WB + Shift</span>
           </div>
           <div id="splitDivider" class="split-divider hidden" style="left: 50%;">
             <div class="split-knob">⇄</div>
@@ -726,15 +711,15 @@
         </div>
       </div>
 
-      <!-- Right Column: X-T5 WB Shift -->
+      <!-- Right Column: WB Shift -->
       <div class="card">
         <div class="row-between">
-          <h2>X-T5 WB SHIFT (−9…+9)</h2>
-          <span class="text-xs mono muted">Focus Stick / Сетка</span>
+          <h2>Сетка WB SHIFT (−9…+9)</h2>
+          <span class="text-xs mono muted">Джойстик / Сетка</span>
         </div>
 
         <div class="grid-wrap">
-          <canvas id="gridCanvas" width="320" height="320" tabindex="0" aria-label="Сетка WB Shift Fujifilm X-T5" class="fuji-grid-canvas"></canvas>
+          <canvas id="gridCanvas" width="320" height="320" tabindex="0" aria-label="Сетка сдвига баланса белого R и B" class="wb-grid-canvas"></canvas>
 
           <div class="stick-panel">
             <div class="text-xs mono" style="display: flex; flex-direction: column; gap: 4px;">
@@ -749,7 +734,7 @@
               <div id="osdApprox" class="muted">≈ 0K / Tint 0</div>
             </div>
 
-            <div class="dpad" aria-label="Джойстик X-T5">
+            <div class="dpad" aria-label="Джойстик сдвига">
               <div></div>
               <button type="button" id="stickUp" title="B +1">▲</button>
               <div></div>
@@ -797,7 +782,7 @@
 
         <!-- Recipes -->
         <div style="display: flex; flex-direction: column; gap: 8px;">
-          <span class="text-xs muted" style="font-weight: 600;">Популярные рецепты X-T5 (WB + Shift)</span>
+          <span class="text-xs muted" style="font-weight: 600;">Популярные рецепты (WB + Shift)</span>
           <div class="btn-group">
             <button type="button" data-wb="auto" data-k="5200" data-r="0" data-b="0" class="btn btn-surface preset-btn">Нейтраль (AWB, 0/0)</button>
             <button type="button" data-wb="auto" data-k="5200" data-r="2" data-b="-4" class="btn btn-surface preset-btn">Reggie's Portra (+2/−4)</button>
@@ -815,7 +800,7 @@
       <div>
         <h2>Справочник: как сочетания RGB формируют цвет</h2>
         <p class="subtitle">
-          Матрица и экран работают по аддитивной модели RGB (сложение света). Сдвиг R/B на X-T5 — это тонкая подстройка коэффициентов каналов (±30–50% на краях ±9), а не полное выключение канала.
+          Матрица и экран работают по аддитивной модели RGB (сложение света). Сдвиг R/B — это тонкая подстройка коэффициентов каналов (±30–50% на краях ±9), а не полное выключение канала.
         </p>
       </div>
 
@@ -885,14 +870,14 @@
           </div>
 
           <div style="display: flex; flex-direction: column; gap: 8px;">
-            <h3>Четыре угла сетки X-T5 (нажмите, чтобы примерить в эмуляторе)</h3>
+            <h3>Четыре угла сетки R / B (нажмите, чтобы примерить в эмуляторе)</h3>
             <div class="quads-grid">
               <button type="button" data-r="5" data-b="-5" class="quad-btn">
                 <div class="row-between text-xs" style="font-weight: 600;">
                   <span style="display: flex; align-items: center; gap: 6px;"><span class="dot" style="background: #f59e0b;"></span>R+ и B− → Тёплый / Янтарный</span>
                   <span class="mono muted">R:+5 B:−5</span>
                 </div>
-                <span class="text-xs muted">Красный + жёлтый. Классическая «золотая» плёнка (Kodak Gold, Portra, закат).</span>
+                <span class="text-xs muted">Красный + жёлтый. Классический тёплый плёночный свет, золотой час, закат.</span>
               </button>
 
               <button type="button" data-r="-5" data-b="5" class="quad-btn">
@@ -908,7 +893,7 @@
                   <span style="display: flex; align-items: center; gap: 6px;"><span class="dot" style="background: #22c55e;"></span>R− и B− → Зелёный / Винтаж</span>
                   <span class="mono muted">R:−5 B:−5</span>
                 </div>
-                <span class="text-xs muted">Снижая R и B одновременно, выделяем зелёный канал (эффект старой плёнки Fuji).</span>
+                <span class="text-xs muted">Снижая R и B одновременно, выделяем зелёный канал (винтажный плёночный оттенок).</span>
               </button>
 
               <button type="button" data-r="5" data-b="5" class="quad-btn">
@@ -948,13 +933,10 @@
         customImage: null,
       };
 
-      // Theme toggle
+      // Theme toggle (dark by default)
       const btnTheme = document.getElementById('btnTheme');
       function isDarkNow() {
-        const attr = document.documentElement.getAttribute('data-theme');
-        if (attr === 'dark') return true;
-        if (attr === 'light') return false;
-        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        return document.documentElement.getAttribute('data-theme') !== 'light';
       }
       function syncThemeButton() {
         const dark = isDarkNow();
@@ -962,7 +944,7 @@
         const metaTheme = document.querySelector('meta[name="theme-color"]');
         if (metaTheme) metaTheme.setAttribute('content', dark ? '#0f1115' : '#f4f5f7');
       }
-      const savedTheme = localStorage.getItem('fuji-wb-theme');
+      const savedTheme = localStorage.getItem('wb-shift-theme');
       if (savedTheme === 'dark' || savedTheme === 'light') {
         document.documentElement.setAttribute('data-theme', savedTheme);
       }
@@ -970,7 +952,7 @@
       btnTheme.addEventListener('click', () => {
         const next = isDarkNow() ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem('fuji-wb-theme', next);
+        localStorage.setItem('wb-shift-theme', next);
         syncThemeButton();
       });
 
@@ -1185,7 +1167,7 @@
         previewCtx.putImageData(out, 0, 0);
       }
 
-      function drawFujiGrid() {
+      function drawWbGrid() {
         const size = gridCanvas.width, ctx = gridCtx, pad = 32, plotSize = size - pad * 2;
         ctx.clearRect(0, 0, size, size);
         ctx.fillStyle = '#121418'; ctx.fillRect(0, 0, size, size);
@@ -1292,7 +1274,7 @@
         splitLabels.classList.toggle('hidden', !state.compare);
         splitDivider.style.left = `${state.splitX * 100}%`;
 
-        drawFujiGrid();
+        drawWbGrid();
         renderPreview();
       }
 

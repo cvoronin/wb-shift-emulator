@@ -1,7 +1,7 @@
 {
-  "name": "Fujifilm X-T5 WB Shift",
-  "short_name": "Fuji WB",
-  "description": "Эмулятор баланса белого Fujifilm X-T5 (WB Shift R/B −9…+9) и справочник смешивания RGB",
+  "name": "WB Shift R/B — Эмулятор баланса белого",
+  "short_name": "WB Shift",
+  "description": "Интерактивный эмулятор сдвига баланса белого (R/B −9…+9) и справочник смешивания RGB",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
