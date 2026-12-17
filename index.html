@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1115" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Fuji WB" />
+  <title>Fujifilm X-T5 — WB Shift (R / B) и справочник RGB</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --surface: #f8f9fb;
+      --border: #dfe3ea;
+      --fg: #111827;
+      --muted: #5b6474;
+      --primary: #111827;
+      --primary-fg: #ffffff;
+      --secondary: #eceff4;
+      --secondary-fg: #1f2937;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0f1115;
+        --card: #171a21;
+        --surface: #11141a;
+        --border: #2a303c;
+        --fg: #f3f4f6;
+        --muted: #9ca3af;
+        --primary: #f3f4f6;
+        --primary-fg: #111827;
+        --secondary: #222733;
+        --secondary-fg: #e5e7eb;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0f1115;
+      --card: #171a21;
+      --surface: #11141a;
+      --border: #2a303c;
+      --fg: #f3f4f6;
+      --muted: #9ca3af;
+      --primary: #f3f4f6;
+      --primary-fg: #111827;
+      --secondary: #222733;
+      --secondary-fg: #e5e7eb;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      background: var(--bg);
+      color: var(--fg);
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .container { padding: 24px; }
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-model {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--secondary);
+      color: var(--secondary-fg);
+      border: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--secondary);
+      color: var(--secondary-fg);
+      cursor: pointer;
+      transition: opacity 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+      font-family: inherit;
+    }
+
+    .btn:hover { opacity: 0.88; }
+
+    .btn-surface {
+      background: var(--surface);
+      color: var(--fg);
+    }
+
+    .btn-active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .hidden { display: none !important; }
+
+    .emu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .emu-grid {
+        grid-template-columns: 7fr 5fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .subcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .preview-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #000;
+      user-select: none;
+    }
+
+    .preview-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hud-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .hud-pill {
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(0, 0, 0, 0.74);
+      color: #fff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .split-label-left, .split-label-right {
+      position: absolute;
+      bottom: 10px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(0, 0, 0, 0.75);
+      color: #fff;
+      font-size: 12px;
+      pointer-events: none;
+    }
+    .split-label-left { left: 10px; }
+    .split-label-right { right: 10px; }
+
+    .split-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #fff;
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
+      touch-action: none;
+      cursor: ew-resize;
+    }
+
+    .split-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: #fff;
+      color: #111;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .metrics-grid {
+        grid-template-columns: 8fr 4fr;
+      }
+    }
+
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .text-xs { font-size: 12px; }
+    .muted { color: var(--muted); }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bar-mid {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--muted);
+      opacity: 0.4;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.08s ease;
+    }
+
+    .swatch-box {
+      height: 40px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      display: flex;
+      overflow: hidden;
+    }
+
+    .swatch-half {
+      width: 50%;
+      height: 100%;
+    }
+
+    .grid-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .fuji-grid-canvas {
+      width: 100%;
+      max-width: 300px;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+
+    .stick-panel {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 30px);
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .dpad button {
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--secondary);
+      color: var(--secondary-fg);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .dpad button.center {
+      background: var(--card);
+      color: var(--fg);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--secondary);
+      color: var(--secondary-fg);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--fg);
+      border: 2px solid var(--card);
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--fg);
+      border: 2px solid var(--card);
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    .ref-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .ref-grid {
+        grid-template-columns: 5fr 7fr;
+      }
+    }
+
+    .venn-box {
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0f1115;
+    }
+
+    .pairs-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .pairs-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .quads-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .quads-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .quad-btn {
+      text-align: left;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: inherit;
+      transition: border-color 0.12s ease;
+    }
+
+    .quad-btn:hover { border-color: var(--primary); }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .grad-strip {
+      height: 8px;
+      border-radius: 999px;
+    }
+
+    .value-pill {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div>
+        <div class="title-row">
+          <span class="badge-model">FUJIFILM X-T5</span>
+          <h1>Эмулятор баланса белого (WB Shift R / B)</h1>
+        </div>
+        <p class="subtitle">
+          Базовый ББ (2500K–10000K) + сдвиг R / B (−9…+9) и справочник смешивания RGB · работает офлайн
+        </p>
+      </div>
+      <div class="header-actions">
+        <button id="btnTheme" type="button" class="btn" title="Переключить тему">☾ Тема</button>
+        <button id="btnReset" type="button" class="btn">Сбросить</button>
+      </div>
+    </header>
+
+    <!-- Tabs -->
+    <nav class="tabs" role="tablist" aria-label="Разделы">
+      <button type="button" role="tab" aria-selected="true" data-tab="emulator" class="tab-btn active">
+        Эмулятор X-T5
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tab="reference" class="tab-btn">
+        Справочник RGB
+      </button>
+    </nav>
+
+    <!-- Tab 1: Emulator -->
+    <section id="tabEmulator" role="tabpanel" class="emu-grid">
+      <!-- Left Column -->
+      <div class="card">
+        <div class="toolbar">
+          <div class="btn-group" role="tablist" aria-label="Тестовая сцена">
+            <button type="button" data-scene="landscape" class="btn scene-btn">Пейзаж и портрет</button>
+            <button type="button" data-scene="checker" class="btn scene-btn">ColorChecker 24</button>
+            <label class="btn">
+              <span>Загрузить фото</span>
+              <input id="fileInput" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+          <button id="btnCompare" type="button" class="btn">До / После: Выкл</button>
+        </div>
+
+        <!-- Live View Preview -->
+        <div id="previewWrapper" class="preview-wrap">
+          <canvas id="previewCanvas"></canvas>
+          <div class="hud-top">
+            <div class="btn-group">
+              <span id="badgeWbMode" class="hud-pill">WB: AWB (5200K)</span>
+              <span id="badgeCoords" class="hud-pill">R: 0  B: 0</span>
+            </div>
+            <span class="hud-pill">X-T5 LIVE VIEW</span>
+          </div>
+          <div id="splitLabels" class="hidden">
+            <span class="split-label-left">Оригинал (нейтраль)</span>
+            <span class="split-label-right">X-T5 WB + Shift</span>
+          </div>
+          <div id="splitDivider" class="split-divider hidden" style="left: 50%;">
+            <div class="split-knob">⇄</div>
+          </div>
+        </div>
+
+        <!-- Base White Balance -->
+        <div class="subcard">
+          <div class="row-between">
+            <span class="text-xs" style="font-weight: 600;">Базовый баланс белого (меню IQ → WB)</span>
+            <span id="kelvinReadout" class="text-xs mono muted">5200K</span>
+          </div>
+          <div class="btn-group">
+            <button type="button" data-wb="auto" data-k="5200" class="btn wb-btn">AWB</button>
+            <button type="button" data-wb="daylight" data-k="5200" class="btn wb-btn">☀ Дневной (5200K)</button>
+            <button type="button" data-wb="shade" data-k="7000" class="btn wb-btn">☁ Тень (7000K)</button>
+            <button type="button" data-wb="fluor" data-k="4200" class="btn wb-btn">💡 Люмин. (4200K)</button>
+            <button type="button" data-wb="incand" data-k="3200" class="btn wb-btn">🔆 Накаливания (3200K)</button>
+            <button type="button" data-wb="kelvin" data-k="5600" class="btn wb-btn">K Ручной</button>
+          </div>
+          <div id="kelvinControl" class="hidden" style="display: flex; flex-direction: column; gap: 6px; padding-top: 4px;">
+            <div class="row-between text-xs muted">
+              <span>2500K (холоднее)</span>
+              <span>5200K</span>
+              <span>10000K (теплее)</span>
+            </div>
+            <input
+              id="sliderKelvin"
+              type="range"
+              min="2500"
+              max="10000"
+              step="100"
+              value="5600"
+              style="background: linear-gradient(to right, #3b82f6, #e5e7eb, #f59e0b);"
+            />
+          </div>
+        </div>
+
+        <!-- RGB Gains & Gray Swatch -->
+        <div class="metrics-grid">
+          <div class="subcard">
+            <div class="row-between text-xs muted">
+              <span>Итоговые коэффициенты каналов RGB</span>
+              <span class="mono">100% = нейтраль</span>
+            </div>
+            <div class="bar-row">
+              <span class="mono" style="width: 16px; font-weight: 700; color: #ef4444;">R</span>
+              <div class="bar-track"><div class="bar-mid"></div><div id="barR" class="bar-fill" style="width: 50%; background: #ef4444;"></div></div>
+              <span id="valR" class="mono" style="width: 44px; text-align: right;">100%</span>
+            </div>
+            <div class="bar-row">
+              <span class="mono" style="width: 16px; font-weight: 700; color: #22c55e;">G</span>
+              <div class="bar-track"><div class="bar-mid"></div><div id="barG" class="bar-fill" style="width: 50%; background: #22c55e;"></div></div>
+              <span id="valG" class="mono" style="width: 44px; text-align: right;">100%</span>
+            </div>
+            <div class="bar-row">
+              <span class="mono" style="width: 16px; font-weight: 700; color: #3b82f6;">B</span>
+              <div class="bar-track"><div class="bar-mid"></div><div id="barB" class="bar-fill" style="width: 50%; background: #3b82f6;"></div></div>
+              <span id="valB" class="mono" style="width: 44px; text-align: right;">100%</span>
+            </div>
+          </div>
+
+          <div class="subcard" style="justify-content: space-between;">
+            <span class="text-xs muted">Сдвиг серой карты</span>
+            <div class="swatch-box">
+              <div class="swatch-half" style="background: rgb(180, 180, 180);" title="Нейтральный серый"></div>
+              <div id="swatchShifted" class="swatch-half" style="background: rgb(180, 180, 180);" title="Сдвинутый серый"></div>
+            </div>
+            <div id="swatchHex" class="text-xs mono muted">#B4B4B4 → #B4B4B4</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: X-T5 WB Shift -->
+      <div class="card">
+        <div class="row-between">
+          <h2>X-T5 WB SHIFT (−9…+9)</h2>
+          <span class="text-xs mono muted">Focus Stick / Сетка</span>
+        </div>
+
+        <div class="grid-wrap">
+          <canvas id="gridCanvas" width="320" height="320" tabindex="0" aria-label="Сетка WB Shift Fujifilm X-T5" class="fuji-grid-canvas"></canvas>
+
+          <div class="stick-panel">
+            <div class="text-xs mono" style="display: flex; flex-direction: column; gap: 4px;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="width: 11px; height: 11px; border-radius: 3px; background: #ef4444; display: inline-block;"></span>
+                <span id="osdR" style="font-weight: 700;">R: 0</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="width: 11px; height: 11px; border-radius: 3px; background: #3b82f6; display: inline-block;"></span>
+                <span id="osdB" style="font-weight: 700;">B: 0</span>
+              </div>
+              <div id="osdApprox" class="muted">≈ 0K / Tint 0</div>
+            </div>
+
+            <div class="dpad" aria-label="Джойстик X-T5">
+              <div></div>
+              <button type="button" id="stickUp" title="B +1">▲</button>
+              <div></div>
+              <button type="button" id="stickLeft" title="R -1">◄</button>
+              <button type="button" id="stickCenter" class="center" title="Сброс R:0 B:0">0</button>
+              <button type="button" id="stickRight" title="R +1">►</button>
+              <div></div>
+              <button type="button" id="stickDown" title="B -1">▼</button>
+              <div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- R Slider -->
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <div class="row-between text-xs">
+            <span style="font-weight: 600;">Ось R: Голубой (Cy) ↔ Красный (R)</span>
+            <span id="labelR" class="mono value-pill">R: 0</span>
+          </div>
+          <div class="slider-row">
+            <button type="button" id="rDec" class="step-btn">−</button>
+            <input id="sliderR" type="range" min="-9" max="9" step="1" value="0" style="background: linear-gradient(to right, #06b6d4, #9ca3af, #ef4444);" />
+            <button type="button" id="rInc" class="step-btn">+</button>
+          </div>
+        </div>
+
+        <!-- B Slider -->
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <div class="row-between text-xs">
+            <span style="font-weight: 600;">Ось B: Жёлтый (Ye) ↔ Синий (B)</span>
+            <span id="labelB" class="mono value-pill">B: 0</span>
+          </div>
+          <div class="slider-row">
+            <button type="button" id="bDec" class="step-btn">−</button>
+            <input id="sliderB" type="range" min="-9" max="9" step="1" value="0" style="background: linear-gradient(to right, #eab308, #9ca3af, #3b82f6);" />
+            <button type="button" id="bInc" class="step-btn">+</button>
+          </div>
+        </div>
+
+        <!-- Dynamic Explanation -->
+        <div class="subcard" style="gap: 4px;">
+          <div id="tintTitle" class="text-xs" style="font-weight: 600;">Сдвиг WB Shift: 0 (R: 0, B: 0)</div>
+          <p id="tintDesc" class="text-xs muted" style="margin: 0;">Работает только выбранный базовый баланс белого. Тонкий сдвиг R/B не применяется.</p>
+        </div>
+
+        <!-- Recipes -->
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <span class="text-xs muted" style="font-weight: 600;">Популярные рецепты X-T5 (WB + Shift)</span>
+          <div class="btn-group">
+            <button type="button" data-wb="auto" data-k="5200" data-r="0" data-b="0" class="btn btn-surface preset-btn">Нейтраль (AWB, 0/0)</button>
+            <button type="button" data-wb="auto" data-k="5200" data-r="2" data-b="-4" class="btn btn-surface preset-btn">Reggie's Portra (+2/−4)</button>
+            <button type="button" data-wb="daylight" data-k="5200" data-r="3" data-b="-5" class="btn btn-surface preset-btn">Kodak Gold (☀, +3/−5)</button>
+            <button type="button" data-wb="kelvin" data-k="4500" data-r="-2" data-b="4" class="btn btn-surface preset-btn">CineStill (4500K, −2/+4)</button>
+            <button type="button" data-wb="auto" data-k="5200" data-r="-2" data-b="-3" class="btn btn-surface preset-btn">Superia (−2/−3)</button>
+            <button type="button" data-wb="shade" data-k="7000" data-r="4" data-b="-2" class="btn btn-surface preset-btn">Тёплый закат (☁, +4/−2)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: RGB Reference -->
+    <section id="tabReference" role="tabpanel" class="card hidden">
+      <div>
+        <h2>Справочник: как сочетания RGB формируют цвет</h2>
+        <p class="subtitle">
+          Матрица и экран работают по аддитивной модели RGB (сложение света). Сдвиг R/B на X-T5 — это тонкая подстройка коэффициентов каналов (±30–50% на краях ±9), а не полное выключение канала.
+        </p>
+      </div>
+
+      <div class="ref-grid">
+        <div class="venn-box">
+          <svg viewBox="0 0 360 320" style="width: 100%; height: auto; display: block;" role="img" aria-label="Схема аддитивного смешивания цветов RGB">
+            <defs>
+              <style>.mix-screen { mix-blend-mode: screen; }</style>
+            </defs>
+            <g style="isolation: isolate;">
+              <circle id="svgCircleR" cx="145" cy="128" r="82" fill="#ef4444" class="mix-screen" />
+              <circle id="svgCircleG" cx="215" cy="128" r="82" fill="#22c55e" class="mix-screen" />
+              <circle id="svgCircleB" cx="180" cy="192" r="82" fill="#3b82f6" class="mix-screen" />
+            </g>
+            <text x="108" y="108" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">R</text>
+            <text x="108" y="124" text-anchor="middle" fill="#ffffff" font-size="12">Красный</text>
+            <text x="252" y="108" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">G</text>
+            <text x="252" y="124" text-anchor="middle" fill="#ffffff" font-size="12">Зелёный</text>
+            <text x="180" y="238" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">B</text>
+            <text x="180" y="254" text-anchor="middle" fill="#ffffff" font-size="12">Синий</text>
+            <text x="180" y="96" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Жёлтый</text>
+            <text x="180" y="110" text-anchor="middle" fill="#111827" font-size="12">R + G</text>
+            <text x="130" y="176" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Маджента</text>
+            <text x="130" y="190" text-anchor="middle" fill="#ffffff" font-size="12">R + B</text>
+            <text x="230" y="176" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Голубой</text>
+            <text x="230" y="190" text-anchor="middle" fill="#111827" font-size="12">G + B</text>
+            <text x="180" y="148" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Белый</text>
+            <text x="180" y="162" text-anchor="middle" fill="#111827" font-size="12">R+G+B</text>
+            <text x="180" y="302" text-anchor="middle" fill="#9ca3af" font-size="12">Аддитивное смешивание света (R, G, B)</text>
+          </svg>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <h3>Противоположные пары (почему R− даёт голубой, а B− жёлтый)</h3>
+            <div class="pairs-grid">
+              <div class="subcard">
+                <div class="row-between text-xs" style="font-weight: 600;">
+                  <span style="color: #ef4444;">Красный (R+)</span>
+                  <span class="muted">↔</span>
+                  <span style="color: #06b6d4;">Голубой (R−)</span>
+                </div>
+                <div class="grad-strip" style="background: linear-gradient(to right, #ef4444, #9ca3af, #06b6d4);"></div>
+                <p class="text-xs muted" style="margin: 0;">Убирая <b>R</b>, мы оставляем <b>G + B</b>, что в сумме даёт голубой (Cyan).</p>
+              </div>
+
+              <div class="subcard">
+                <div class="row-between text-xs" style="font-weight: 600;">
+                  <span style="color: #3b82f6;">Синий (B+)</span>
+                  <span class="muted">↔</span>
+                  <span style="color: #eab308;">Жёлтый (B−)</span>
+                </div>
+                <div class="grad-strip" style="background: linear-gradient(to right, #3b82f6, #9ca3af, #eab308);"></div>
+                <p class="text-xs muted" style="margin: 0;">Убирая <b>B</b>, мы оставляем <b>R + G</b>, что в сумме даёт жёлтый (Yellow).</p>
+              </div>
+
+              <div class="subcard">
+                <div class="row-between text-xs" style="font-weight: 600;">
+                  <span style="color: #22c55e;">Зелёный</span>
+                  <span class="muted">↔</span>
+                  <span style="color: #d946ef;">Маджента</span>
+                </div>
+                <div class="grad-strip" style="background: linear-gradient(to right, #22c55e, #9ca3af, #d946ef);"></div>
+                <p class="text-xs muted" style="margin: 0;">Оба в минус (<b>R−, B−</b>) → доминирует <b>G</b>. Оба в плюс (<b>R+, B+</b>) → маджента.</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <h3>Четыре угла сетки X-T5 (нажмите, чтобы примерить в эмуляторе)</h3>
+            <div class="quads-grid">
+              <button type="button" data-r="5" data-b="-5" class="quad-btn">
+                <div class="row-between text-xs" style="font-weight: 600;">
+                  <span style="display: flex; align-items: center; gap: 6px;"><span class="dot" style="background: #f59e0b;"></span>R+ и B− → Тёплый / Янтарный</span>
+                  <span class="mono muted">R:+5 B:−5</span>
+                </div>
+                <span class="text-xs muted">Красный + жёлтый. Классическая «золотая» плёнка (Kodak Gold, Portra, закат).</span>
+              </button>
+
+              <button type="button" data-r="-5" data-b="5" class="quad-btn">
+                <div class="row-between text-xs" style="font-weight: 600;">
+                  <span style="display: flex; align-items: center; gap: 6px;"><span class="dot" style="background: #38bdf8;"></span>R− и B+ → Холодный / Кино</span>
+                  <span class="mono muted">R:−5 B:+5</span>
+                </div>
+                <span class="text-xs muted">Голубой + синий. Ночной город, пасмурная атмосфера, кинематографичный холод.</span>
+              </button>
+
+              <button type="button" data-r="-5" data-b="-5" class="quad-btn">
+                <div class="row-between text-xs" style="font-weight: 600;">
+                  <span style="display: flex; align-items: center; gap: 6px;"><span class="dot" style="background: #22c55e;"></span>R− и B− → Зелёный / Винтаж</span>
+                  <span class="mono muted">R:−5 B:−5</span>
+                </div>
+                <span class="text-xs muted">Снижая R и B одновременно, выделяем зелёный канал (эффект старой плёнки Fuji).</span>
+              </button>
+
+              <button type="button" data-r="5" data-b="5" class="quad-btn">
+                <div class="row-between text-xs" style="font-weight: 600;">
+                  <span style="display: flex; align-items: center; gap: 6px;"><span class="dot" style="background: #d946ef;"></span>R+ и B+ → Маджента / Розовый</span>
+                  <span class="mono muted">R:+5 B:+5</span>
+                </div>
+                <span class="text-xs muted">Красный + синий подавляют зелёный. Полезно для компенсации зелёных люминесцентных ламп.</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const WB_LABELS = {
+        auto: 'AWB',
+        daylight: 'Дневной',
+        shade: 'Тень',
+        fluor: 'Люмин.',
+        incand: 'Накаливания',
+        kelvin: 'K',
+      };
+
+      const state = {
+        activeTab: 'emulator',
+        wbMode: 'auto',
+        kelvin: 5200,
+        r: 0,
+        b: 0,
+        scene: 'landscape',
+        compare: false,
+        splitX: 0.5,
+        customImage: null,
+      };
+
+      // Theme toggle
+      const btnTheme = document.getElementById('btnTheme');
+      function isDarkNow() {
+        const attr = document.documentElement.getAttribute('data-theme');
+        if (attr === 'dark') return true;
+        if (attr === 'light') return false;
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      }
+      function syncThemeButton() {
+        const dark = isDarkNow();
+        btnTheme.textContent = dark ? '☀ Светлая' : '☾ Тёмная';
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', dark ? '#0f1115' : '#f4f5f7');
+      }
+      const savedTheme = localStorage.getItem('fuji-wb-theme');
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+      syncThemeButton();
+      btnTheme.addEventListener('click', () => {
+        const next = isDarkNow() ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('fuji-wb-theme', next);
+        syncThemeButton();
+      });
+
+      // DOM elements
+      const previewCanvas = document.getElementById('previewCanvas');
+      const previewCtx = previewCanvas.getContext('2d', { willReadFrequently: true });
+      const previewWrapper = document.getElementById('previewWrapper');
+      const gridCanvas = document.getElementById('gridCanvas');
+      const gridCtx = gridCanvas.getContext('2d');
+
+      const sliderR = document.getElementById('sliderR');
+      const sliderB = document.getElementById('sliderB');
+      const sliderKelvin = document.getElementById('sliderKelvin');
+      const kelvinControl = document.getElementById('kelvinControl');
+      const kelvinReadout = document.getElementById('kelvinReadout');
+
+      const labelR = document.getElementById('labelR');
+      const labelB = document.getElementById('labelB');
+      const osdR = document.getElementById('osdR');
+      const osdB = document.getElementById('osdB');
+      const osdApprox = document.getElementById('osdApprox');
+      const badgeWbMode = document.getElementById('badgeWbMode');
+      const badgeCoords = document.getElementById('badgeCoords');
+
+      const btnReset = document.getElementById('btnReset');
+      const btnCompare = document.getElementById('btnCompare');
+      const splitDivider = document.getElementById('splitDivider');
+      const splitLabels = document.getElementById('splitLabels');
+      const fileInput = document.getElementById('fileInput');
+
+      const barR = document.getElementById('barR');
+      const barG = document.getElementById('barG');
+      const barB = document.getElementById('barB');
+      const valR = document.getElementById('valR');
+      const valG = document.getElementById('valG');
+      const valB = document.getElementById('valB');
+
+      const swatchShifted = document.getElementById('swatchShifted');
+      const swatchHex = document.getElementById('swatchHex');
+      const tintTitle = document.getElementById('tintTitle');
+      const tintDesc = document.getElementById('tintDesc');
+
+      const sceneButtons = document.querySelectorAll('.scene-btn');
+      const wbButtons = document.querySelectorAll('.wb-btn');
+      const presetButtons = document.querySelectorAll('.preset-btn');
+      const quadButtons = document.querySelectorAll('.quad-btn');
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabEmulator = document.getElementById('tabEmulator');
+      const tabReference = document.getElementById('tabReference');
+
+      const W = 640;
+      const H = 480;
+      previewCanvas.width = W;
+      previewCanvas.height = H;
+
+      const sourceCanvas = document.createElement('canvas');
+      sourceCanvas.width = W;
+      sourceCanvas.height = H;
+      const sourceCtx = sourceCanvas.getContext('2d', { willReadFrequently: true });
+      let sourceImageData = null;
+
+      function computeShiftGains(rShift, bShift) {
+        const k = 0.045;
+        const rRaw = Math.exp(k * rShift);
+        const gRaw = 1.0;
+        const bRaw = Math.exp(k * bShift);
+        const lum = 0.2126 * rRaw + 0.7152 * gRaw + 0.0722 * bRaw;
+        return { r: rRaw / lum, g: gRaw / lum, b: bRaw / lum };
+      }
+
+      function computeTotalGains(kelvin, rShift, bShift) {
+        const miredDelta = 1e6 / 5200 - 1e6 / kelvin;
+        const wbR = Math.exp(0.0042 * miredDelta);
+        const wbG = 1.0;
+        const wbB = Math.exp(-0.0048 * miredDelta);
+
+        const shift = computeShiftGains(rShift, bShift);
+        const rComb = wbR * shift.r;
+        const gComb = wbG * shift.g;
+        const bComb = wbB * shift.b;
+        const lum = 0.2126 * rComb + 0.7152 * gComb + 0.0722 * bComb;
+        return { r: rComb / lum, g: gComb / lum, b: bComb / lum };
+      }
+
+      function formatSigned(v) { return v > 0 ? `+${v}` : `${v}`; }
+      function clampByte(v) { return v < 0 ? 0 : v > 255 ? 255 : Math.round(v); }
+      function toHex(r, g, b) {
+        return '#' + [r, g, b].map((x) => clampByte(x).toString(16).padStart(2, '0').toUpperCase()).join('');
+      }
+
+      function renderLandscapeScene(ctx) {
+        const sky = ctx.createLinearGradient(0, 0, 0, H * 0.58);
+        sky.addColorStop(0, '#3b82c4');
+        sky.addColorStop(0.55, '#8bc0e8');
+        sky.addColorStop(1, '#dcebf5');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H * 0.6);
+
+        ctx.fillStyle = '#f8fafc';
+        const clouds = [
+          [110, 82, 46, 22], [148, 76, 38, 20], [82, 88, 30, 16],
+          [440, 68, 52, 22], [486, 74, 36, 18], [404, 76, 30, 15],
+        ];
+        clouds.forEach(([x, y, rx, ry]) => {
+          ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+        });
+
+        ctx.fillStyle = '#6b8299';
+        ctx.beginPath();
+        ctx.moveTo(0, H * 0.56); ctx.lineTo(130, H * 0.36); ctx.lineTo(260, H * 0.50);
+        ctx.lineTo(395, H * 0.33); ctx.lineTo(540, H * 0.48); ctx.lineTo(W, H * 0.40);
+        ctx.lineTo(W, H * 0.62); ctx.lineTo(0, H * 0.62); ctx.closePath(); ctx.fill();
+
+        ctx.fillStyle = '#e8dfd1'; ctx.fillRect(42, 210, 148, 122);
+        ctx.fillStyle = '#c9beae'; ctx.fillRect(190, 210, 38, 122);
+        ctx.fillStyle = '#b8543d';
+        ctx.beginPath(); ctx.moveTo(32, 212); ctx.lineTo(116, 158); ctx.lineTo(200, 212); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#2d3b4e'; ctx.fillRect(66, 236, 34, 42); ctx.fillRect(132, 236, 34, 42);
+        ctx.strokeStyle = '#f5f5f4'; ctx.lineWidth = 3;
+        ctx.strokeRect(66, 236, 34, 42); ctx.strokeRect(132, 236, 34, 42);
+
+        const grass = ctx.createLinearGradient(0, H * 0.58, 0, H);
+        grass.addColorStop(0, '#5a8f49'); grass.addColorStop(1, '#34592c');
+        ctx.fillStyle = grass; ctx.fillRect(0, H * 0.58, W, H * 0.42);
+
+        ctx.fillStyle = '#b4b4b4';
+        ctx.beginPath(); ctx.moveTo(220, H * 0.58); ctx.lineTo(320, H * 0.58);
+        ctx.lineTo(395, H); ctx.lineTo(140, H); ctx.closePath(); ctx.fill();
+
+        ctx.fillStyle = '#5c4033'; ctx.fillRect(508, 265, 22, 95);
+        [[495, 225, 58, '#2f6f36'], [555, 240, 52, '#3d8643'], [452, 250, 44, '#4c9948'], [525, 200, 42, '#5ca84f']]
+          .forEach(([x, y, r, c]) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); });
+
+        ctx.fillStyle = '#f2f2f2'; ctx.beginPath(); ctx.ellipse(320, 465, 92, 65, 0, Math.PI, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#d49d7e'; ctx.fillRect(304, 378, 32, 34);
+        ctx.fillStyle = '#2c221e'; ctx.beginPath(); ctx.ellipse(320, 326, 48, 52, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#e5b394'; ctx.beginPath(); ctx.ellipse(320, 336, 38, 46, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(204, 118, 102, 0.25)';
+        ctx.beginPath(); ctx.ellipse(302, 344, 10, 6, 0, 0, Math.PI * 2); ctx.ellipse(338, 344, 10, 6, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#26211f';
+        ctx.beginPath(); ctx.arc(306, 330, 3.2, 0, Math.PI * 2); ctx.arc(334, 330, 3.2, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#9c5a4c'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(320, 348, 11, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+
+        const stripX = 18, stripY = H - 56;
+        const swatches = ['#ffffff', '#c8c8c8', '#808080', '#383838'];
+        ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillRect(stripX - 4, stripY - 4, swatches.length * 32 + 8, 42);
+        swatches.forEach((col, i) => { ctx.fillStyle = col; ctx.fillRect(stripX + i * 32, stripY, 30, 34); });
+      }
+
+      function renderCheckerScene(ctx) {
+        ctx.fillStyle = '#1a1a1a'; ctx.fillRect(0, 0, W, H);
+        const patches = [
+          ['#735244', 'Тёмная кожа'], ['#c29682', 'Светлая кожа'], ['#627a9d', 'Небо'],
+          ['#576c43', 'Листва'], ['#8580b1', 'Сирень'], ['#67bdaa', 'Бирюза'],
+          ['#d67e2c', 'Оранжевый'], ['#505ba6', 'Индиго'], ['#c15a63', 'Коралл'],
+          ['#5e3c6c', 'Пурпур'], ['#9dbc40', 'Салатовый'], ['#e0a32e', 'Охра'],
+          ['#383d96', 'Синий'], ['#469449', 'Зелёный'], ['#af363c', 'Красный'],
+          ['#e7c71f', 'Жёлтый'], ['#bb5695', 'Маджента'], ['#0885a1', 'Голубой'],
+          ['#f3f3f2', 'Белый'], ['#c8c8c8', 'Серый 80%'], ['#a0a0a0', 'Серый 65%'],
+          ['#7a7a7a', 'Серый 50%'], ['#555555', 'Серый 35%'], ['#343434', 'Чёрный'],
+        ];
+        const padX = 28, padY = 34, gap = 12, cols = 6, rows = 4;
+        const cellW = (W - padX * 2 - gap * (cols - 1)) / cols;
+        const cellH = (H - padY * 2 - gap * (rows - 1)) / rows;
+        ctx.font = '12px sans-serif'; ctx.textAlign = 'center';
+        patches.forEach(([color, name], idx) => {
+          const x = padX + (idx % cols) * (cellW + gap);
+          const y = padY + Math.floor(idx / cols) * (cellH + gap);
+          ctx.fillStyle = color; ctx.fillRect(x, y, cellW, cellH - 18);
+          ctx.fillStyle = '#d1d5db'; ctx.fillText(name, x + cellW / 2, y + cellH - 3);
+        });
+      }
+
+      function renderCustomScene(ctx) {
+        if (!state.customImage) { renderLandscapeScene(ctx); return; }
+        ctx.fillStyle = '#111111'; ctx.fillRect(0, 0, W, H);
+        const img = state.customImage;
+        const scale = Math.min(W / img.width, H / img.height);
+        const dw = img.width * scale, dh = img.height * scale;
+        ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      }
+
+      function rebuildSourceBuffer() {
+        if (state.scene === 'landscape') renderLandscapeScene(sourceCtx);
+        else if (state.scene === 'checker') renderCheckerScene(sourceCtx);
+        else renderCustomScene(sourceCtx);
+        sourceImageData = sourceCtx.getImageData(0, 0, W, H);
+        renderPreview();
+      }
+
+      function renderPreview() {
+        if (!sourceImageData) return;
+        const gains = computeTotalGains(state.kelvin, state.r, state.b);
+        const src = sourceImageData.data;
+        const out = previewCtx.createImageData(W, H);
+        const dst = out.data;
+        const splitPixel = state.compare ? Math.floor(W * state.splitX) : -1;
+
+        for (let y = 0; y < H; y++) {
+          const rowOffset = y * W * 4;
+          for (let x = 0; x < W; x++) {
+            const i = rowOffset + x * 4;
+            if (x < splitPixel) {
+              dst[i] = src[i]; dst[i + 1] = src[i + 1]; dst[i + 2] = src[i + 2]; dst[i + 3] = 255;
+            } else {
+              const nr = src[i] * gains.r, ng = src[i + 1] * gains.g, nb = src[i + 2] * gains.b;
+              dst[i] = nr > 255 ? 255 : nr; dst[i + 1] = ng > 255 ? 255 : ng; dst[i + 2] = nb > 255 ? 255 : nb; dst[i + 3] = 255;
+            }
+          }
+        }
+        previewCtx.putImageData(out, 0, 0);
+      }
+
+      function drawFujiGrid() {
+        const size = gridCanvas.width, ctx = gridCtx, pad = 32, plotSize = size - pad * 2;
+        ctx.clearRect(0, 0, size, size);
+        ctx.fillStyle = '#121418'; ctx.fillRect(0, 0, size, size);
+
+        const imgData = ctx.createImageData(plotSize, plotSize);
+        const data = imgData.data;
+        for (let py = 0; py < plotSize; py++) {
+          const bVal = 9 - (py / (plotSize - 1)) * 18;
+          for (let px = 0; px < plotSize; px++) {
+            const rVal = -9 + (px / (plotSize - 1)) * 18;
+            const g = computeShiftGains(rVal, bVal);
+            const idx = (py * plotSize + px) * 4;
+            data[idx] = clampByte(150 * g.r); data[idx + 1] = clampByte(150 * g.g); data[idx + 2] = clampByte(150 * g.b); data[idx + 3] = 225;
+          }
+        }
+        ctx.putImageData(imgData, pad, pad);
+
+        const step = plotSize / 18;
+        for (let i = 0; i <= 18; i++) {
+          const pos = pad + i * step;
+          const isCenter = i === 9;
+          ctx.strokeStyle = isCenter ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.22)';
+          ctx.lineWidth = isCenter ? 1.5 : 1;
+          ctx.beginPath(); ctx.moveTo(pos, pad); ctx.lineTo(pos, pad + plotSize); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(pad, pos); ctx.lineTo(pad + plotSize, pos); ctx.stroke();
+        }
+        ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 1.5;
+        ctx.strokeRect(pad, pad, plotSize, plotSize);
+
+        ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#60a5fa'; ctx.fillText('B (+9)', size / 2, 16);
+        ctx.fillStyle = '#facc15'; ctx.fillText('Ye (−9)', size / 2, size - 15);
+        ctx.fillStyle = '#22d3ee'; ctx.fillText('Cy', 15, size / 2);
+        ctx.fillStyle = '#f87171'; ctx.fillText('R', size - 15, size / 2);
+
+        ctx.font = '12px sans-serif'; ctx.fillStyle = 'rgba(15, 23, 42, 0.8)';
+        ctx.textAlign = 'left'; ctx.fillText('Холод', pad + 6, pad + 14); ctx.fillText('Зелён.', pad + 6, pad + plotSize - 10);
+        ctx.textAlign = 'right'; ctx.fillText('Мадж.', pad + plotSize - 6, pad + 14); ctx.fillText('Тёпл.', pad + plotSize - 6, pad + plotSize - 10);
+
+        const cx = pad + ((state.r + 9) / 18) * plotSize;
+        const cy = pad + ((9 - state.b) / 18) * plotSize;
+        ctx.strokeStyle = 'rgba(0,0,0,0.6)'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(cx, pad); ctx.lineTo(cx, pad + plotSize); ctx.moveTo(pad, cy); ctx.lineTo(pad + plotSize, cy); ctx.stroke();
+        ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#111827'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(cx, cy, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(cx, cy, 2.8, 0, Math.PI * 2); ctx.fill();
+      }
+
+      function describeTint(r, b) {
+        if (r === 0 && b === 0) return { title: 'Сдвиг WB Shift: 0 (R: 0, B: 0)', desc: 'Работает только выбранный базовый баланс белого. Тонкий сдвиг R/B не применяется.' };
+        if (r > 0 && b < 0) return { title: 'Тёплый золотисто-янтарный сдвиг (R+, B−)', desc: 'Красный усилен, синий ослаблен (уходит в жёлтый). Относительно них зелёный остаётся сбалансированным — классический «плёночный» тёплый сдвиг.' };
+        if (r < 0 && b > 0) return { title: 'Холодный голубовато-синий сдвиг (R−, B+)', desc: 'Красный ослаблен (уходит в голубой), синий усилен. Изображение становится прохладным и кинематографичным.' };
+        if (r < 0 && b < 0) return { title: 'Зелёный / винтажный сдвиг (R−, B−)', desc: 'Оба ползунка в минусе: красный и синий снижаются, поэтому зелёный канал (G) становится доминирующим.' };
+        if (r > 0 && b > 0) return { title: 'Пурпурный / маджента (R+, B+)', desc: 'Красный и синий усилены одновременно, что относительно подавляет зелёный канал (G) и уводит картинку в мадженту.' };
+        if (r > 0 && b === 0) return { title: 'Сдвиг в красный (R+, B: 0)', desc: 'Усилен красный канал, комплементарный голубой (G+B) ослаблен. Теплеют кожа и нейтральные тона.' };
+        if (r < 0 && b === 0) return { title: 'Сдвиг в голубой / Cyan (R−, B: 0)', desc: 'Красный канал ослаблен, поэтому преобладает сочетание G + B (голубой).' };
+        if (b > 0 && r === 0) return { title: 'Сдвиг в синий (R: 0, B+)', desc: 'Синий канал усилен, комплементарный жёлтый (R+G) ослаблен. Тени и белые участки становятся холоднее.' };
+        return { title: 'Сдвиг в жёлтый (R: 0, B−)', desc: 'Синий канал ослаблен, поэтому преобладает сочетание R + G (жёлтый). Кадр становится заметно теплее.' };
+      }
+
+      function updateUI() {
+        const rStr = formatSigned(state.r), bStr = formatSigned(state.b);
+        sliderR.value = state.r; sliderB.value = state.b; sliderKelvin.value = state.kelvin;
+        labelR.textContent = `R: ${rStr}`; labelB.textContent = `B: ${bStr}`;
+        osdR.textContent = `R: ${rStr}`; osdB.textContent = `B: ${bStr}`;
+        osdApprox.textContent = `≈ ${formatSigned(-state.b * 75)}K / Tint ${formatSigned(state.r * 4)}`;
+
+        badgeWbMode.textContent = `WB: ${WB_LABELS[state.wbMode] || 'AWB'} (${state.kelvin}K)`;
+        badgeCoords.textContent = `R: ${rStr}  B: ${bStr}`;
+        kelvinReadout.textContent = `${state.kelvin}K`;
+        kelvinControl.classList.toggle('hidden', state.wbMode !== 'kelvin');
+
+        const gains = computeTotalGains(state.kelvin, state.r, state.b);
+        const pctR = Math.round(gains.r * 100), pctG = Math.round(gains.g * 100), pctB = Math.round(gains.b * 100);
+        valR.textContent = `${pctR}%`; valG.textContent = `${pctG}%`; valB.textContent = `${pctB}%`;
+        const toBar = (pct) => Math.max(5, Math.min(100, ((pct - 50) / 100) * 100));
+        barR.style.width = `${toBar(pctR)}%`; barG.style.width = `${toBar(pctG)}%`; barB.style.width = `${toBar(pctB)}%`;
+
+        const sr = clampByte(180 * gains.r), sg = clampByte(180 * gains.g), sb = clampByte(180 * gains.b);
+        swatchShifted.style.background = `rgb(${sr}, ${sg}, ${sb})`;
+        swatchHex.textContent = `#B4B4B4 → ${toHex(sr, sg, sb)}`;
+
+        const info = describeTint(state.r, state.b);
+        tintTitle.textContent = info.title; tintDesc.textContent = info.desc;
+
+        const mapOpacity = (g) => Math.max(0.45, Math.min(1.0, 0.72 + (g - 1) * 0.65));
+        document.getElementById('svgCircleR').setAttribute('fill-opacity', mapOpacity(gains.r).toFixed(2));
+        document.getElementById('svgCircleG').setAttribute('fill-opacity', mapOpacity(gains.g).toFixed(2));
+        document.getElementById('svgCircleB').setAttribute('fill-opacity', mapOpacity(gains.b).toFixed(2));
+
+        tabButtons.forEach((btn) => {
+          const active = btn.dataset.tab === state.activeTab;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          btn.classList.toggle('active', active);
+        });
+        tabEmulator.classList.toggle('hidden', state.activeTab !== 'emulator');
+        tabReference.classList.toggle('hidden', state.activeTab !== 'reference');
+
+        sceneButtons.forEach((btn) => btn.classList.toggle('btn-active', btn.dataset.scene === state.scene));
+        wbButtons.forEach((btn) => btn.classList.toggle('btn-active', btn.dataset.wb === state.wbMode));
+
+        btnCompare.textContent = state.compare ? 'До / После: Вкл' : 'До / После: Выкл';
+        splitDivider.classList.toggle('hidden', !state.compare);
+        splitLabels.classList.toggle('hidden', !state.compare);
+        splitDivider.style.left = `${state.splitX * 100}%`;
+
+        drawFujiGrid();
+        renderPreview();
+      }
+
+      function setShift(newR, newB) {
+        state.r = Math.max(-9, Math.min(9, Math.round(newR)));
+        state.b = Math.max(-9, Math.min(9, Math.round(newB)));
+        updateUI();
+      }
+
+      let draggingGrid = false;
+      function updateGridFromPointer(e) {
+        const rect = gridCanvas.getBoundingClientRect();
+        const pad = (32 / gridCanvas.width) * rect.width;
+        const nx = Math.max(0, Math.min(1, (e.clientX - rect.left - pad) / (rect.width - pad * 2)));
+        const ny = Math.max(0, Math.min(1, (e.clientY - rect.top - pad) / (rect.height - pad * 2)));
+        setShift(Math.round(-9 + nx * 18), Math.round(9 - ny * 18));
+      }
+
+      gridCanvas.addEventListener('pointerdown', (e) => { draggingGrid = true; gridCanvas.setPointerCapture(e.pointerId); updateGridFromPointer(e); });
+      gridCanvas.addEventListener('pointermove', (e) => { if (draggingGrid) updateGridFromPointer(e); });
+      gridCanvas.addEventListener('pointerup', () => { draggingGrid = false; });
+      gridCanvas.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); setShift(state.r + 1, state.b); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); setShift(state.r - 1, state.b); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); setShift(state.r, state.b + 1); }
+        else if (e.key === 'ArrowDown') { e.preventDefault(); setShift(state.r, state.b - 1); }
+      });
+
+      document.getElementById('stickUp').addEventListener('click', () => setShift(state.r, state.b + 1));
+      document.getElementById('stickDown').addEventListener('click', () => setShift(state.r, state.b - 1));
+      document.getElementById('stickLeft').addEventListener('click', () => setShift(state.r - 1, state.b));
+      document.getElementById('stickRight').addEventListener('click', () => setShift(state.r + 1, state.b));
+      document.getElementById('stickCenter').addEventListener('click', () => setShift(0, 0));
+
+      sliderR.addEventListener('input', () => setShift(Number(sliderR.value), state.b));
+      sliderB.addEventListener('input', () => setShift(state.r, Number(sliderB.value)));
+      document.getElementById('rDec').addEventListener('click', () => setShift(state.r - 1, state.b));
+      document.getElementById('rInc').addEventListener('click', () => setShift(state.r + 1, state.b));
+      document.getElementById('bDec').addEventListener('click', () => setShift(state.r, state.b - 1));
+      document.getElementById('bInc').addEventListener('click', () => setShift(state.r, state.b + 1));
+
+      wbButtons.forEach((btn) => btn.addEventListener('click', () => {
+        state.wbMode = btn.dataset.wb;
+        if (state.wbMode !== 'kelvin') state.kelvin = Number(btn.dataset.k);
+        updateUI();
+      }));
+      sliderKelvin.addEventListener('input', () => { state.wbMode = 'kelvin'; state.kelvin = Number(sliderKelvin.value); updateUI(); });
+
+      btnReset.addEventListener('click', () => { state.wbMode = 'auto'; state.kelvin = 5200; setShift(0, 0); });
+
+      presetButtons.forEach((btn) => btn.addEventListener('click', () => {
+        state.wbMode = btn.dataset.wb || 'auto';
+        state.kelvin = Number(btn.dataset.k || 5200);
+        setShift(Number(btn.dataset.r), Number(btn.dataset.b));
+      }));
+
+      tabButtons.forEach((btn) => btn.addEventListener('click', () => { state.activeTab = btn.dataset.tab; updateUI(); }));
+      quadButtons.forEach((btn) => btn.addEventListener('click', () => { state.activeTab = 'emulator'; setShift(Number(btn.dataset.r), Number(btn.dataset.b)); }));
+
+      sceneButtons.forEach((btn) => btn.addEventListener('click', () => { state.scene = btn.dataset.scene; rebuildSourceBuffer(); updateUI(); }));
+
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => { state.customImage = img; state.scene = 'custom'; rebuildSourceBuffer(); updateUI(); };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      btnCompare.addEventListener('click', () => { state.compare = !state.compare; updateUI(); });
+      let draggingSplit = false;
+      function updateSplitFromPointer(e) {
+        const rect = previewWrapper.getBoundingClientRect();
+        state.splitX = Math.max(0.05, Math.min(0.95, (e.clientX - rect.left) / rect.width));
+        splitDivider.style.left = `${state.splitX * 100}%`;
+        renderPreview();
+      }
+      splitDivider.addEventListener('pointerdown', (e) => { draggingSplit = true; splitDivider.setPointerCapture(e.pointerId); });
+      window.addEventListener('pointermove', (e) => { if (draggingSplit) updateSplitFromPointer(e); });
+      window.addEventListener('pointerup', () => { draggingSplit = false; });
+
+      // Register Service Worker for offline PWA support
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
+      rebuildSourceBuffer();
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
